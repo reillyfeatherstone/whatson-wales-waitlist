@@ -23,10 +23,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" className={inter.variable}>
       <body className="">
-        <Header />
         <main>{children}</main>
-        <Toaster />
-        <Footer />
       </body>
     </html>
   )

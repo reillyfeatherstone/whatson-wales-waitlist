@@ -1,35 +1,75 @@
-// import { headers as getHeaders } from 'next/headers.js'
-// import { getPayload } from 'payload'
+import Logo from '@/components/Logo'
 
-// import config from '@/payload.config'
+export default function Page() {
+  return (
+    <main
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        padding: '3rem 1.5rem',
+      }}
+    >
+      <div>
+        <header className="flex py-10">
+          <Logo />
+        </header>
+      </div>
 
-// export default async function HomePage() {
-//   const headers = await getHeaders()
-//   const payloadConfig = await config
-//   const payload = await getPayload({ config: payloadConfig })
-//   const { user } = await payload.auth({ headers })
+      <h1
+        style={{
+          fontSize: 'clamp(2rem, 5vw, 3.2rem)',
+          fontWeight: 400,
+          margin: '0 0 1.25rem',
+          lineHeight: 1.2,
+        }}
+      >
+        Something exciting
+        <br />
+        is on its way
+      </h1>
 
-//   const { docs: pages } = await payload.find({
-//     collection: 'pages',
-//     where: {
-//       pageType: { equals: 'Home' },
-//       active: { equals: true },
-//     },
-//   })
+      <p
+        style={{
+          fontSize: 15,
+          color: '#666',
+          maxWidth: 380,
+          lineHeight: 1.7,
+          margin: '0 auto 2.5rem',
+        }}
+      >
+        A single place to discover theatre across Wales.
+      </p>
 
-//   if (!pages) {
-//     return <div>Page not found</div>
-//   }
+      <span
+        style={{
+          display: 'inline-block',
+          fontSize: 11,
+          letterSpacing: '0.12em',
+          textTransform: 'uppercase',
+          color: '#fff',
+          background: '#1a6b4a',
+          padding: '6px 16px',
+          borderRadius: 2,
+        }}
+      >
+        In Development
+      </span>
 
-//   if (pages.length > 1) {
-//     return <div>Multiple home pages found</div>
-//   }
-
-//   const page = pages[0]
-
-//   return <div>{page.title}</div>
-// }
-
-import PageTemplate from './[slug]/page'
-
-export default PageTemplate
+      <p
+        style={{
+          marginTop: '4rem',
+          fontSize: 12,
+          color: '#999',
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+        }}
+      >
+        © What&apos;s On Cymru | Wales
+      </p>
+    </main>
+  )
+}
