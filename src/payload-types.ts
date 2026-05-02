@@ -7,16 +7,6 @@
  */
 
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "groupProps".
- */
-export type GroupProps = ('Basic' | 'Producer') | null;
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "roleProps".
- */
-export type RoleProps = ('owner' | 'admin' | 'editor') | null;
-/**
  * Supported timezones in IANA format.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -73,15 +63,10 @@ export type SupportedTimezones =
 
 export interface Config {
   auth: {
-    accounts: AccountAuthOperations;
     users: UserAuthOperations;
   };
   blocks: {};
   collections: {
-    accounts: Account;
-    productionCompanies: ProductionCompany;
-    productions: Production;
-    venues: Venue;
     pages: Page;
     users: User;
     media: Media;
@@ -92,10 +77,6 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    accounts: AccountsSelect<false> | AccountsSelect<true>;
-    productionCompanies: ProductionCompaniesSelect<false> | ProductionCompaniesSelect<true>;
-    productions: ProductionsSelect<false> | ProductionsSelect<true>;
-    venues: VenuesSelect<false> | VenuesSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -108,40 +89,16 @@ export interface Config {
     defaultIDType: string;
   };
   fallbackLocale: null;
-  globals: {
-    header: Header;
-    footer: Footer;
-  };
-  globalsSelect: {
-    header: HeaderSelect<false> | HeaderSelect<true>;
-    footer: FooterSelect<false> | FooterSelect<true>;
-  };
+  globals: {};
+  globalsSelect: {};
   locale: null;
   widgets: {
     collections: CollectionsWidget;
   };
-  user: Account | User;
+  user: User;
   jobs: {
     tasks: unknown;
     workflows: unknown;
-  };
-}
-export interface AccountAuthOperations {
-  forgotPassword: {
-    email: string;
-    password: string;
-  };
-  login: {
-    email: string;
-    password: string;
-  };
-  registerFirstUser: {
-    email: string;
-    password: string;
-  };
-  unlock: {
-    email: string;
-    password: string;
   };
 }
 export interface UserAuthOperations {
@@ -161,160 +118,6 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "accounts".
- */
-export interface Account {
-  id: string;
-  firstName?: string | null;
-  lastName?: string | null;
-  memberGroup?: GroupProps;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  _verified?: boolean | null;
-  _verificationToken?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'accounts';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "productionCompanies".
- */
-export interface ProductionCompany {
-  id: string;
-  productionCompany?: string | null;
-  members?: {
-    account?: (string | null) | Account;
-    role?: RoleProps;
-  };
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "productions".
- */
-export interface Production {
-  id: string;
-  title?: string | null;
-  dates?: {
-    start?: string | null;
-    end?: string | null;
-  };
-  productionCompany?: string | null;
-  runTime?: string | null;
-  genre?: ('Drama' | 'Comedy' | 'Musical' | 'Dance')[] | null;
-  language?: ('English' | 'Welsh')[] | null;
-  description?: string | null;
-  link?: string | null;
-  richDescription?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  venues?:
-    | {
-        venueName?: (string | null) | Venue;
-        StartDate?: string | null;
-        EndDate?: string | null;
-        ticketLink?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  credits?: {
-    cast?:
-      | {
-          name?: string | null;
-          role?: string | null;
-          id?: string | null;
-        }[]
-      | null;
-    creatives?:
-      | {
-          name?: string | null;
-          role?: ('Director' | 'Writer' | 'Other (Specify)') | null;
-          otherRole?: string | null;
-          id?: string | null;
-        }[]
-      | null;
-  };
-  image: string | Media;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "venues".
- */
-export interface Venue {
-  id: string;
-  venueName: string;
-  description?: string | null;
-  venueWebsite?: string | null;
-  address?: {
-    venueCity?: string | null;
-    postcode?: string | null;
-    venueLong?: number | null;
-    venueLat?: number | null;
-  };
-  image?: (string | null) | Media;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -380,6 +183,25 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: string;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -403,22 +225,6 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
-        relationTo: 'accounts';
-        value: string | Account;
-      } | null)
-    | ({
-        relationTo: 'productionCompanies';
-        value: string | ProductionCompany;
-      } | null)
-    | ({
-        relationTo: 'productions';
-        value: string | Production;
-      } | null)
-    | ({
-        relationTo: 'venues';
-        value: string | Venue;
-      } | null)
-    | ({
         relationTo: 'pages';
         value: string | Page;
       } | null)
@@ -431,15 +237,10 @@ export interface PayloadLockedDocument {
         value: string | Media;
       } | null);
   globalSlug?: string | null;
-  user:
-    | {
-        relationTo: 'accounts';
-        value: string | Account;
-      }
-    | {
-        relationTo: 'users';
-        value: string | User;
-      };
+  user: {
+    relationTo: 'users';
+    value: string | User;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -449,15 +250,10 @@ export interface PayloadLockedDocument {
  */
 export interface PayloadPreference {
   id: string;
-  user:
-    | {
-        relationTo: 'accounts';
-        value: string | Account;
-      }
-    | {
-        relationTo: 'users';
-        value: string | User;
-      };
+  user: {
+    relationTo: 'users';
+    value: string | User;
+  };
   key?: string | null;
   value?:
     | {
@@ -481,123 +277,6 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "accounts_select".
- */
-export interface AccountsSelect<T extends boolean = true> {
-  firstName?: T;
-  lastName?: T;
-  memberGroup?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  _verified?: T;
-  _verificationToken?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "productionCompanies_select".
- */
-export interface ProductionCompaniesSelect<T extends boolean = true> {
-  productionCompany?: T;
-  members?:
-    | T
-    | {
-        account?: T;
-        role?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "productions_select".
- */
-export interface ProductionsSelect<T extends boolean = true> {
-  title?: T;
-  dates?:
-    | T
-    | {
-        start?: T;
-        end?: T;
-      };
-  productionCompany?: T;
-  runTime?: T;
-  genre?: T;
-  language?: T;
-  description?: T;
-  link?: T;
-  richDescription?: T;
-  venues?:
-    | T
-    | {
-        venueName?: T;
-        StartDate?: T;
-        EndDate?: T;
-        ticketLink?: T;
-        id?: T;
-      };
-  credits?:
-    | T
-    | {
-        cast?:
-          | T
-          | {
-              name?: T;
-              role?: T;
-              id?: T;
-            };
-        creatives?:
-          | T
-          | {
-              name?: T;
-              role?: T;
-              otherRole?: T;
-              id?: T;
-            };
-      };
-  image?: T;
-  generateSlug?: T;
-  slug?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "venues_select".
- */
-export interface VenuesSelect<T extends boolean = true> {
-  venueName?: T;
-  description?: T;
-  venueWebsite?: T;
-  address?:
-    | T
-    | {
-        venueCity?: T;
-        postcode?: T;
-        venueLong?: T;
-        venueLat?: T;
-      };
-  image?: T;
-  generateSlug?: T;
-  slug?: T;
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -716,68 +395,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "header".
- */
-export interface Header {
-  id: string;
-  logo?: (string | null) | Media;
-  navItems?:
-    | {
-        linkType: 'internal' | 'custom';
-        linkUrl: string;
-        label: string;
-        newTab?: boolean | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer".
- */
-export interface Footer {
-  id: string;
-  logo?: (string | null) | Media;
-  producerCTA?: boolean | null;
-  copyrightText?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "header_select".
- */
-export interface HeaderSelect<T extends boolean = true> {
-  logo?: T;
-  navItems?:
-    | T
-    | {
-        linkType?: T;
-        linkUrl?: T;
-        label?: T;
-        newTab?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer_select".
- */
-export interface FooterSelect<T extends boolean = true> {
-  logo?: T;
-  producerCTA?: T;
-  copyrightText?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -4,7 +4,6 @@ import payloadConfig from '@/payload.config'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getPayload } from 'payload'
-import { Media } from '@/collections/Media'
 
 export default async function Logo({ className = 'w-46.25 h-20' }) {
   const payload = await getPayload({ config: payloadConfig })
