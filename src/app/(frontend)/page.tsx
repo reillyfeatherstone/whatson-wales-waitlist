@@ -1,4 +1,5 @@
 import Logo from '@/components/Logo'
+import { Suspense } from 'react'
 
 export default function Page() {
   return (
@@ -15,7 +16,9 @@ export default function Page() {
     >
       <div>
         <header className="flex py-10">
-          <Logo />
+          <Suspense fallback={null}>
+            <Logo />
+          </Suspense>
         </header>
       </div>
 

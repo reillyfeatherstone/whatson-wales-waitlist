@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { getPayload } from 'payload'
 
 export default async function Logo({ className = 'w-46.25 h-20' }) {
+  'use cache'
   const payload = await getPayload({ config: payloadConfig })
 
   const image = await payload.find({
