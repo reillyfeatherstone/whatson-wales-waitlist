@@ -26,7 +26,7 @@ export default function Page() {
         alignItems: 'center',
         textAlign: 'center',
       }}
-      className="mx-auto"
+      className="mx-auto px-10"
     >
       <div className="justify-center flex mx-auto">
         <header className="flex p-5">
@@ -34,14 +34,16 @@ export default function Page() {
         </header>
       </div>
 
-      <section className="w-full py-20">
+      <section className="w-full pb-20 pt-30">
         <div className="max-w-2xl mx-auto">
-          <h1 className="text-6xl text-foreground font-bold pb-2">Join the Waitlist</h1>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl text-foreground font-bold pb-2">
+            Join the Waitlist
+          </h1>
 
-          <div className="max-w-2xl mx-auto pt-4 px-15">
+          <div className="max-w-2xl mx-auto pt-4 sm:px-15">
             <h2 className="text-lg text-muted-foreground font-medium pb-5">
-              Connecting theatre in Wales with its audiences. Making it effortless to discover
-              what's on, and impossible to miss a show worth seeing. <b>Free for everyone.</b>
+              Connecting theatre and audiences in Wales. Making it effortless to discover what's on,
+              and impossible to miss a show worth seeing. <b>Free for everyone.</b>
             </h2>
           </div>
 
@@ -85,7 +87,7 @@ export default function Page() {
                   Creative
                 </Button>
               </div>
-              <FieldGroup className="flex flex-row pt-4">
+              <FieldGroup className="flex flex-col sm:flex-row pt-4">
                 <Field>
                   <Input
                     name="email"
@@ -95,7 +97,7 @@ export default function Page() {
                   />
                 </Field>
                 <Button
-                  className="w-40 h-12 text-base rounded-sm"
+                  className="w-full sm:w-40 h-12 text-base rounded-sm"
                   size="lg"
                   type="submit"
                   disabled={isPending}
@@ -114,6 +116,63 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <div className="w-full flex justify-center mt-10 mb-6">
+        <div className="w-75 h-px bg-muted-foreground/20" />
+      </div>
+
+      <section className="max-w-5xl w-full mx-auto mt-24 mb-50 space-y-16">
+        {/* Mission */}
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-6">Our Mission</h2>
+
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            To raise the visibility of performance across Wales so no show is overlooked, no matter
+            the size of the stage, the names in the cast, or the budget of the show.
+            <br />
+            <br />
+            Connecting audiences and creatives through one simple, unified platform.
+          </p>
+        </div>
+
+        <div className="w-full flex justify-center mt-35 mb-35">
+          <div className="w-75 h-px bg-muted-foreground/20" />
+        </div>
+
+        <div className="flex flex-col md:flex-row gap-16 md:gap-20 text-left">
+          <div className="flex-1 space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-bold">For Creatives</h2>
+
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Whether you're performing at a national theatre, or above a pub, it can be difficult
+              and expensive to get bums on seats.
+            </p>
+
+            <p className="text-base text-muted-foreground leading-relaxed">
+              <b>What's On Wales | Cymru</b> is a free platform that helps raise visibility across
+              Wales, ensuring every show gets the visibility it deserves. Allowing you to spend more
+              of your budget on the work itself.
+            </p>
+          </div>
+
+          <div className="flex-1 space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-bold">For Audiences</h2>
+
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Tired of finding out about great shows after they&#39;ve already happened?
+            </p>
+
+            <p className="text-base text-muted-foreground leading-relaxed">
+              <b>What's On Wales | Cymru</b> helps you discover theatre, performances, and live
+              events happening near you—before they sell out or slip by.
+            </p>
+
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Find what&#39;s on, what&#39;s nearby, and what&#39;s worth seeing. All in one place.
+            </p>
+          </div>
+        </div>
+      </section>
       <p
         style={{
           marginTop: '4rem',
@@ -122,6 +181,7 @@ export default function Page() {
           letterSpacing: '0.06em',
           textTransform: 'uppercase',
         }}
+        className="h-8"
       >
         © What&apos;s On Cymru | Wales
       </p>
