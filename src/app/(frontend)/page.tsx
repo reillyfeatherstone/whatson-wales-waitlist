@@ -42,7 +42,7 @@ export default function Page() {
 
           <div className="max-w-2xl mx-auto pt-4 sm:px-15">
             <h2 className="text-lg text-muted-foreground font-medium pb-5">
-              Connecting theatre and audiences in Wales. Making it effortless to discover what's on,
+              Connecting theatre and audiences across Wales. Making it effortless to discover what's on,
               and impossible to miss a show worth seeing. <b>Free for everyone.</b>
             </h2>
           </div>
@@ -121,7 +121,7 @@ export default function Page() {
         <div className="w-75 h-px bg-muted-foreground/20" />
       </div>
 
-      <section className="max-w-5xl w-full mx-auto mt-24 mb-50 space-y-16">
+      <section className="max-w-5xl w-full mx-auto mt-18 mb-50 space-y-16">
         {/* Mission */}
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold mb-6">Our Mission</h2>
