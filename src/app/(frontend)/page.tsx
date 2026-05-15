@@ -117,7 +117,7 @@ export default function Page() {
         </div>
       </section>
 
-      <div className="w-full flex justify-center mt-10 mb-6">
+      <div className="w-full flex justify-center mt-7 mb-6">
         <div className="w-75 h-px bg-muted-foreground/20" />
       </div>
 
